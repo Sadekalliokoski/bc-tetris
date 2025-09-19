@@ -28,7 +28,6 @@ class Tetris {
     this.initBoard();
     this.initPieces();
     this.bindEvents();
-
     this.updateDisplay();
   }
 
@@ -125,6 +124,8 @@ class Tetris {
 
     // Keyboard events
     document.addEventListener("keydown", (e) => {
+      if (!this.gameRunning || this.gamePaused) return;
+
       switch (e.code) {
         case "ArrowLeft":
           e.preventDefault();
@@ -184,7 +185,6 @@ class Tetris {
       this.gameLoop();
     }
   }
-  /* TETRIS 3 */
 
   gameLoop() {
     if (!this.gameRunning || this.gamePaused) return;
@@ -200,7 +200,7 @@ class Tetris {
   }
 
   getDropSpeed() {
-    return Math.max(50, 1000 - (this.level - 1) * 100);
+    return Math.max(50, 500 - (this.level - 1) * 50);
   }
 
   update() {
