@@ -28,7 +28,6 @@ class Tetris {
     this.initBoard();
     this.initPieces();
     this.bindEvents();
-
     this.updateDisplay();
   }
 
@@ -125,6 +124,8 @@ class Tetris {
 
     // Keyboard events
     document.addEventListener("keydown", (e) => {
+      if (!this.gameRunning || this.gamePaused) return;
+
       switch (e.code) {
         case "ArrowLeft":
           e.preventDefault();
@@ -180,11 +181,12 @@ class Tetris {
     const pauseBtn = document.getElementById("pauseBtn");
     pauseBtn.textContent = this.gamePaused ? "Resume" : "Pause";
 
+    this.draw();
+
     if (!this.gamePaused) {
       this.gameLoop();
     }
   }
-  /* TETRIS 3 */
 
   gameLoop() {
     if (!this.gameRunning || this.gamePaused) return;
@@ -382,6 +384,22 @@ class Tetris {
 
     // Draw next piece
     this.drawNextPiece();
+
+    // Draw "PAUSED" overlay if game is paused
+    if (this.gamePaused) {
+      this.ctx.fillStyle = "rgba(0, 0, 0, 0.5)"; // semi-transparent overlay
+      this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+      this.ctx.fillStyle = "#ffffff";
+      this.ctx.font = "bold 48px Arial";
+      this.ctx.textAlign = "center";
+      this.ctx.textBaseline = "middle";
+      this.ctx.fillText(
+        "PAUSED",
+        this.canvas.width / 2,
+        this.canvas.height / 2
+      );
+    }
   }
 
   drawBlock(ctx, x, y, color) {
