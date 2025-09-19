@@ -22,13 +22,15 @@ class Tetris {
     this.gameOver = false;
 
     // Session storage for high score
-    this.highScore = parseInt(sessionStorage.getItem("tetrisHighScore")) || 0;
+    this.highScore = parseInt(
+      localStorage.getItem("tetrisHighScore") || "0",
+      10
+    );
 
     // Initialize
     this.initBoard();
     this.initPieces();
     this.bindEvents();
-
     this.updateDisplay();
   }
 
@@ -125,6 +127,8 @@ class Tetris {
 
     // Keyboard events
     document.addEventListener("keydown", (e) => {
+      if (!this.gameRunning || this.gamePaused) return;
+
       switch (e.code) {
         case "ArrowLeft":
           e.preventDefault();
@@ -184,7 +188,6 @@ class Tetris {
       this.gameLoop();
     }
   }
-  /* TETRIS 3 */
 
   gameLoop() {
     if (!this.gameRunning || this.gamePaused) return;
@@ -345,7 +348,7 @@ class Tetris {
     // Update high score
     if (this.score > this.highScore) {
       this.highScore = this.score;
-      sessionStorage.setItem("tetrisHighScore", this.highScore.toString());
+      localStorage.setItem("tetrisHighScore", this.highScore.toString());
     }
 
     document.getElementById("startBtn").disabled = false;
