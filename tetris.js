@@ -21,8 +21,9 @@ class Tetris {
     this.gamePaused = false;
     this.gameOver = false;
 
+    // Persistent storage for high score
     // Session storage for high score
-    this.highScore = parseInt(sessionStorage.getItem("tetrisHighScore")) || 0;
+    this.highScore = parseInt(localStorage.getItem("tetrisHighScore")) || 0;
 
     // Initialize
     this.initBoard();
@@ -345,7 +346,7 @@ class Tetris {
     // Update high score
     if (this.score > this.highScore) {
       this.highScore = this.score;
-      sessionStorage.setItem("tetrisHighScore", this.highScore.toString());
+      localStorage.setItem("tetrisHighScore", this.highScore.toString());
     }
 
     document.getElementById("startBtn").disabled = false;
