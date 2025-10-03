@@ -215,6 +215,14 @@ body {
     box-shadow: 0 6px 12px rgba(79, 172, 254, 0.3);
 }
 
+#startBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #aaa;
+    color: #fff;
+    /* Optional: add more styles for clarity */
+}
+
 #pauseBtn {
     background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
     color: white;
