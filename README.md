@@ -1,75 +1,87 @@
-# Tetris Game
+# Tetris-peli
 
-A classic Tetris game built with HTML5 Canvas and JavaScript, featuring modern UI design and session-based high score tracking.
+Klassinen Tetris-peli, rakennettu HTML5 Canvasin ja JavaScriptin avulla. Mukana moderni käyttöliittymä ja istuntokohtainen ennätysten seuranta.  
 
-## Features
+## Pelin suorittaminen paikallisesti
 
-- **Classic Tetris Gameplay**: All 7 standard Tetris pieces (I, O, T, S, Z, J, L)
-- **Session High Score**: Your best score is saved for the current browser session
-- **Progressive Difficulty**: Speed increases as you level up
-- **Modern UI**: Beautiful gradient design with responsive layout
-- **Next Piece Preview**: See what piece is coming next
-- **Pause Functionality**: Pause and resume the game at any time
-- **Mobile Responsive**: Works on both desktop and mobile devices
+Voit ajaa pelin selaimessasi näin:
 
-## How to Play
+1. Avaa tämä projektikansio Visual Studio Codessa  
+2. Varmista, että sinulla on **Live Server** -laajennus asennettuna  
+3. Napsauta `index.html`-tiedostoa tiedostoselaimessa oikealla ja valitse **Open with Live Server**  
+4. Selain avautuu, ja voit pelata peliä heti  
+5. Kaikki tekemäsi muutokset latautuvat automaattisesti uudelleen selaimessa, koska käytössä on Live Server  
 
-1. **Start the Game**: Click the "Start Game" button
-2. **Move Pieces**: Use arrow keys to move pieces left and right
-3. **Rotate**: Press the up arrow key to rotate pieces
-4. **Soft Drop**: Press the down arrow key to move pieces down faster
-5. **Hard Drop**: Press the spacebar to instantly drop pieces
-6. **Pause**: Press 'P' or click the pause button to pause/resume
+## Ominaisuudet
 
-## Controls
+- **Klassinen Tetris-pelattavuus**: Mukana kaikki 7 standardipalaa (I, O, T, S, Z, J, L)  
+- **Istuntokohtainen ennätys**: Paras pistemäärä tallentuu nykyisen selainistunnon ajaksi  
+- **Nouseva vaikeustaso**: Nopeus kasvaa tason noustessa  
+- **Moderni käyttöliittymä**: Kaunis liukuvärjätty ulkoasu ja responsiivinen asettelu  
+- **Seuraavan palan esikatselu**: Näet etukäteen, mikä pala tulee seuraavaksi  
+- **Tauko-toiminto**: Voit pysäyttää ja jatkaa peliä milloin tahansa  
+- **Responsiivinen**: Toimii sekä tietokoneella että mobiililaitteilla  
 
-| Key | Action |
-|-----|--------|
-| ← → | Move piece left/right |
-| ↓ | Soft drop (move down faster) |
-| ↑ | Rotate piece |
-| SPACE | Hard drop (instant drop) |
-| P | Pause/Resume game |
+## Näin pelaat
 
-## Scoring System
+1. **Aloita peli**: Paina "Start Game" -painiketta  
+2. **Liikuta paloja**: Nuolinäppäimillä vasemmalle ja oikealle  
+3. **Pyöritä**: Ylös-nuolella pyörität palaa  
+4. **Pehmeä pudotus**: Alas-nuolella pala putoaa nopeammin  
+5. **Kova pudotus**: Välilyönnillä pala putoaa heti pohjalle  
+6. **Tauko**: P-näppäimellä tai taukopainikkeella pysäytät/jatkat pelin  
 
-- **Single Line**: 100 × Level
-- **Double Lines**: 300 × Level  
-- **Triple Lines**: 500 × Level
-- **Tetris (4 Lines)**: 800 × Level
-- **Hard Drop**: 2 points per cell dropped
+## Näppäinkomennot
 
-## Level System
+| Näppäin | Toiminto                   |
+| ------- | -------------------------- |
+| ← →     | Liikuta palaa vasen/oikea |
+| ↓       | Pehmeä pudotus (nopeampi) |
+| ↑       | Pyöritä palaa             |
+| SPACE   | Kova pudotus (välitön)    |
+| P       | Tauko/Jatka               |
 
-- Level increases every 10 lines cleared
-- Game speed increases with each level
-- Higher levels = higher scores
+## Pistelasku
 
-## Installation
+- **Yksi rivi**: 100 × taso  
+- **Kaksi riviä**: 300 × taso  
+- **Kolme riviä**: 500 × taso  
+- **Tetris (4 riviä)**: 800 × taso  
+- **Kova pudotus**: 2 pistettä per pudotettu solu  
 
-1. Download all files to a folder
-2. Open `index.html` in your web browser
-3. Start playing!
+## Tasojärjestelmä
 
-## Files
+- Taso nousee joka 10. poistettu rivi  
+- Pelin nopeus kasvaa tason myötä  
+- Korkeammilla tasoilla myös pisteet kasvavat  
 
-- `index.html` - Main HTML structure
-- `style.css` - Styling and responsive design
-- `tetris.js` - Game logic and mechanics
-- `README.md` - This file
+## Asennus
 
-## Browser Compatibility
+1. Lataa kaikki tiedostot yhteen kansioon  
+2. Avaa `index.html` selaimessa  
+3. Pelaa!  
 
-Works in all modern browsers that support:
-- HTML5 Canvas
-- ES6 Classes
-- Session Storage
+## Tiedostot
+
+- `index.html` – Pelin HTML-rakenne  
+- `style.css` – Ulkoasu ja responsiivinen muotoilu  
+- `tetris.js` – Pelilogiikka ja mekaniikat  
+- `README.md` – Tämä tiedosto  
+
+## Selainyhteensopivuus
+
+Toimii kaikissa nykyaikaisissa selaimissa, jotka tukevat:  
+
+- HTML5 Canvasia  
+- ES6-luokkia  
+- Session Storagea  
 
 ## Session Storage
 
-The game uses browser session storage to remember your high score. This means:
-- Your high score persists during the current browser session
-- High score is reset when you close the browser
-- No login required - just play and enjoy!
+Peli käyttää selaimen **session storagea** ennätyksen tallennukseen. Tämä tarkoittaa:  
 
-Enjoy playing Tetris! 🎮
+- Paras pistemäärä tallentuu nykyisen selainistunnon ajaksi  
+- Ennätystiedot nollautuvat, kun suljet selaimen  
+- Kirjautumista ei tarvita – pelaa ja nauti!  
+
+Nauti Tetriksestä!  
